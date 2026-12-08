@@ -15,5 +15,8 @@ def supprimer_livre(catlogue: dict, isbn: str) -> bool:
     return False
 
 def rechercher_par_auteur(catalogue: dict, auteur: str) -> list:
-    """
-    """
+    compteur = 0
+    for livre in catalogue.values():
+        if livre["disponible"]:
+            compteur += 1
+    return compteur
