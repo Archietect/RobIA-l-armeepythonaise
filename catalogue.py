@@ -9,8 +9,10 @@ def ajouter_livre(catalogue: dict, isbn: str, titre: str, auteur: str) -> None:
                 "978-1492071266" : {"titre": "Python Cookbook", "auteur" : "David Beazley & Brian K. Jones", "disponible": True}}
 
 def supprimer_livre(catlogue: dict, isbn: str) -> bool:
-    """
-    """
+    succes = catalogue.pop(isbn, None)
+    if succes is not None:
+        return True
+    return False
 
 def rechercher_par_auteur(catalogue: dict, auteur: str) -> list:
     """
