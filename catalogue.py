@@ -44,3 +44,14 @@ disponibles = liste_disponibles(catalogue)
 
 for livre in disponibles:
     print(str(livre) + "\n")
+
+def nombre_disponibles(catalogue: dict) -> int:
+    compteur = 0
+    for isbn, infos in catalogue.items():
+        if infos["disponibilité"] == True:
+            compteur += 1
+    return compteur
+
+nombre_dispo= nombre_disponibles(catalogue)
+
+print(nombre_dispo)
