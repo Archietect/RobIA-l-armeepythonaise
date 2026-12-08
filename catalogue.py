@@ -22,3 +22,10 @@ def livres_disponibles(catalogue):
         if livre["disponible"]:
             compteur += 1
     return compteur
+
+def rechercher_par_auteur(catalogue: dict, auteur: str) -> list:
+    resultats = {}
+    for isbn, infos in catalogue.items():
+        if auteur.lower() in infos["auteur"].lower():
+            resultats[isbn] = infos
+    return resultats
