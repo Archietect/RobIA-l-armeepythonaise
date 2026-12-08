@@ -33,3 +33,14 @@ def rechercher_par_auteur(catalogue: dict, auteur: str) -> list:
         if auteur.lower() in infos["auteur"].lower():
             resultats[isbn] = infos
     return resultats
+
+def liste_disponibles(catalogue:dict) -> list:
+    resultat= []
+    for isbn, infos in catalogue.items():
+        if infos["disponibilité"] == True:
+            resultat.append({"isbn": isbn, "titre": infos["titre"], "auteur": infos["auteur"],})
+    return resultat
+disponibles = liste_disponibles(catalogue)
+
+for livre in disponibles:
+    print(str(livre) + "\n")
